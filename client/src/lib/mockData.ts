@@ -77,6 +77,37 @@ export const packages = [
   }
 ];
 
+export const destinations = [
+  {
+    id: 1,
+    name: "Bali",
+    image: baliImage,
+    packageCount: 12,
+    description: "The Island of Gods"
+  },
+  {
+    id: 2,
+    name: "Yogyakarta",
+    image: templeImage,
+    packageCount: 8,
+    description: "Cultural Soul of Java"
+  },
+  {
+    id: 3,
+    name: "Bromo & East Java",
+    image: heroImage,
+    packageCount: 5,
+    description: "Volcanic Landscapes"
+  },
+  {
+    id: 4,
+    name: "Labuan Bajo",
+    image: "https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?q=80&w=800&auto=format&fit=crop", // Placeholder external for variety or reuse existing
+    packageCount: 4,
+    description: "Gateway to Komodo"
+  }
+];
+
 export const jeeps = [
   {
     id: 1,
