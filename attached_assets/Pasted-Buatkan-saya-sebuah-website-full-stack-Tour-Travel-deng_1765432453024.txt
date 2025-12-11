@@ -1,0 +1,254 @@
+Buatkan saya sebuah website full-stack Tour & Travel dengan spesifikasi berikut:
+
+1. Teknologi
+
+Frontend: React + Tailwind CSS
+
+Backend: Node.js + Express
+
+Database: Supabase PostgreSQL
+
+Storage: Supabase Storage (untuk foto paket, galeri, foto jeep)
+
+Auth: Supabase Auth (admin login)
+
+Platform: Replit
+
+2. Fitur Public Website
+A. Homepage
+
+Banner hero destinasi
+
+List paket wisata unggulan
+
+List layanan sewa jeep
+
+Tombol “Pesan WhatsApp”
+
+B. Halaman Semua Paket Wisata
+
+Setiap paket menampilkan:
+
+Nama paket
+
+Lokasi
+
+Durasi
+
+Deskripsi
+
+Harga
+
+Fasilitas
+
+Itinerary
+
+Galeri foto (multiple)
+
+Tombol “Pesan via WhatsApp” otomatis kirim format:
+
+Hallo, saya ingin memesan paket: [nama paket]
+Harga: [harga]
+Tanggal pergi: [tanggal]
+Jumlah orang: [jumlah]
+
+C. Fitur Baru: Sewa Jeep
+
+Halaman “Sewa Jeep” memiliki:
+
+List jeep (nama jeep, kapasitas, harga, foto)
+
+Detail jeep
+
+Tombol “Pesan via WhatsApp” berformat:
+
+Hallo, saya ingin sewa jeep: [nama jeep]
+Harga: [harga]
+Lama sewa: [durasi]
+
+D. Halaman Profil Perusahaan
+
+Profil
+
+Sejarah
+
+Visi Misi
+
+Foto kantor
+
+E. Halaman Galeri
+
+Semua foto trip dan dokumentasi
+
+F. Halaman Kontak
+
+Form kontak → tersimpan di Supabase
+
+WhatsApp link
+
+Google Maps embed
+
+3. Dashboard Admin (Protected by Supabase Auth)
+
+Admin dapat mengelola:
+
+Paket Wisata
+
+Tambah paket + upload foto
+
+Edit paket
+
+Hapus paket
+
+Sewa Jeep
+
+Tambah jeep + upload foto
+
+Edit jeep
+
+Hapus jeep
+
+Galeri
+
+Upload foto
+
+Hapus foto
+
+Profil Perusahaan
+
+Edit teks profil & sejarah
+
+Pesan Masuk
+
+Melihat semua pesan yang masuk dari form kontak
+
+4. Database Supabase (Tabel yang Harus Dibuat)
+
+Buat tabel:
+
+1. paket_wisata
+
+id
+
+nama
+
+lokasi
+
+durasi
+
+deskripsi
+
+fasilitas (json)
+
+itinerary (json)
+
+harga
+
+foto (array of URLs)
+
+created_at
+
+2. jeep
+
+id
+
+nama
+
+kapasitas
+
+deskripsi
+
+harga
+
+foto (URL)
+
+created_at
+
+3. galeri
+
+id
+
+foto_url
+
+created_at
+
+4. profil
+
+id
+
+profil_text
+
+sejarah_text
+
+visi
+
+misi
+
+5. pesan_kontak
+
+id
+
+nama
+
+email
+
+pesan
+
+tanggal
+
+5. API Backend (Express + Supabase Client)
+Paket Wisata
+GET /api/paket
+GET /api/paket/:id
+POST /api/paket
+PUT /api/paket/:id
+DELETE /api/paket/:id
+
+Jeep
+GET /api/jeep
+GET /api/jeep/:id
+POST /api/jeep
+PUT /api/jeep/:id
+DELETE /api/jeep/:id
+
+Galeri
+GET /api/galeri
+POST /api/galeri
+DELETE /api/galeri/:id
+
+Profil
+GET /api/profile
+PUT /api/profile
+
+Pesan Kontak
+POST /api/kontak
+GET /api/kontak
+
+6. WhatsApp Booking Format
+
+Setiap paket & jeep harus memiliki tombol:
+
+https://wa.me/[nomor]?text=Hallo, saya ingin memesan [nama] dengan harga [harga]
+
+
+Gunakan encodeURIComponent().
+
+7. Output yang Harus Dihasilkan
+
+Struktur folder:
+
+/backend
+/frontend
+
+
+Kode lengkap backend + frontend
+
+Integrasi penuh ke Supabase (Auth + DB + Storage)
+
+Komponen UI modern & responsif
+
+Semua halaman admin + public
+
+Instruksi menjalankan di Replit
+
+Kode harus clean, tidak ada yang dilewati
