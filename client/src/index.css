@@ -33,7 +33,7 @@
   --color-popover-foreground: hsl(200 50% 15%);
   
   --color-muted: hsl(210 20% 96%);
-  --color-muted-foreground: hsl(210 10% 50%);
+  --color-muted-foreground: hsl(210 20% 40%);
   
   --color-destructive: hsl(0 84% 60%);
   --color-destructive-foreground: hsl(0 0% 98%);

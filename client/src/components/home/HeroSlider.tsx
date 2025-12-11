@@ -60,7 +60,7 @@ export default function HeroSlider() {
             alt={slides[current].title}
             className="h-full w-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/20 to-black/60" />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/30 to-black/70" />
         </motion.div>
       </AnimatePresence>
 
@@ -72,13 +72,13 @@ export default function HeroSlider() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2 }}
         >
-          <span className="inline-block py-1 px-4 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-sm font-medium mb-6 tracking-wide">
+          <span className="inline-block py-1 px-4 rounded-full bg-black/30 backdrop-blur-md border border-white/30 text-sm font-medium mb-6 tracking-wide text-white drop-shadow-sm">
              Wanderlust Travel
           </span>
-          <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold font-display mb-6 tracking-tight drop-shadow-2xl">
+          <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold font-display mb-6 tracking-tight drop-shadow-xl text-white">
             {slides[current].title}
           </h1>
-          <p className="text-xl md:text-2xl mb-10 max-w-2xl mx-auto font-light text-white/90 drop-shadow-lg">
+          <p className="text-xl md:text-2xl mb-10 max-w-2xl mx-auto font-medium text-white drop-shadow-lg">
             {slides[current].subtitle}
           </p>
           
