@@ -1,6 +1,6 @@
 import { Link, useLocation } from "wouter";
 import { cn } from "@/lib/utils";
-import { Menu, X, Phone, User, Globe, Map } from "lucide-react";
+import { Menu, X, Phone, User, Globe, Map, Mountain, Trees, Umbrella, Tent, Landmark } from "lucide-react";
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import {
@@ -33,10 +33,18 @@ export default function Navbar() {
   );
 
   const linkClass = (path: string) => cn(
-    "text-sm font-medium transition-colors hover:text-secondary px-3 py-2 rounded-full",
-    location === path ? "font-bold bg-white/10" : "",
-    scrolled ? "text-foreground hover:bg-muted" : "text-white/90 hover:bg-white/10"
+    "text-sm font-medium transition-colors hover:text-primary px-3 py-2 rounded-full",
+    location === path ? "font-bold text-primary" : "",
+    scrolled ? "text-foreground" : "text-white/90 hover:text-white"
   );
+
+  const categories = [
+    { name: "Alam", icon: Trees, path: "/packages?cat=alam" },
+    { name: "Gunung", icon: Mountain, path: "/packages?cat=gunung" },
+    { name: "Pantai", icon: Umbrella, path: "/packages?cat=pantai" },
+    { name: "Desa Wisata", icon: Tent, path: "/packages?cat=desa" },
+    { name: "Candi", icon: Landmark, path: "/packages?cat=candi" },
+  ];
 
   return (
     <nav className={navbarClass}>
@@ -47,51 +55,29 @@ export default function Navbar() {
                 "text-2xl font-bold font-display tracking-tight transition-colors flex items-center gap-1",
                 scrolled ? "text-primary" : "text-white"
               )}>
-              <Globe className="h-6 w-6 text-secondary" />
+              <Globe className={cn("h-6 w-6", scrolled ? "text-primary" : "text-white")} />
               Wanderlust
             </a>
           </Link>
 
           {/* Desktop Nav */}
-          <div className="hidden lg:flex items-center gap-2">
+          <div className="hidden xl:flex items-center gap-1">
             <Link href="/"><a className={linkClass("/")}>Home</a></Link>
             
-            {/* Dropdown for Destinations */}
+            {/* Categories Direct Links */}
+            {categories.map((cat) => (
+              <Link key={cat.name} href={cat.path}>
+                <a className={linkClass(cat.path)}>{cat.name}</a>
+              </Link>
+            ))}
+
+            {/* Dropdown for More */}
              <NavigationMenu>
               <NavigationMenuList>
-                 <NavigationMenuItem>
-                  <NavigationMenuTrigger className={cn(
-                    "bg-transparent hover:bg-white/10 hover:text-secondary focus:bg-transparent data-[active]:bg-transparent data-[state=open]:bg-transparent h-9 px-3 rounded-full",
-                    scrolled ? "text-foreground hover:bg-muted" : "text-white/90"
-                  )}>
-                    Destinations
-                  </NavigationMenuTrigger>
-                  <NavigationMenuContent>
-                    <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px]">
-                      {["Bali", "Yogyakarta", "Bromo", "Labuan Bajo", "Raja Ampat", "Lombok"].map((place) => (
-                        <li key={place}>
-                          <NavigationMenuLink asChild>
-                            <Link href={`/packages?dest=${place}`}>
-                              <a className="block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground">
-                                <div className="text-sm font-medium leading-none flex items-center gap-2">
-                                  <Map className="h-4 w-4 text-primary" /> {place}
-                                </div>
-                                <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
-                                  Explore packages in {place}
-                                </p>
-                              </a>
-                            </Link>
-                          </NavigationMenuLink>
-                        </li>
-                      ))}
-                    </ul>
-                  </NavigationMenuContent>
-                </NavigationMenuItem>
-
                 <NavigationMenuItem>
                   <NavigationMenuTrigger className={cn(
-                    "bg-transparent hover:bg-white/10 hover:text-secondary focus:bg-transparent data-[active]:bg-transparent data-[state=open]:bg-transparent h-9 px-3 rounded-full",
-                    scrolled ? "text-foreground hover:bg-muted" : "text-white/90"
+                    "bg-transparent hover:bg-transparent hover:text-primary focus:bg-transparent data-[active]:bg-transparent data-[state=open]:bg-transparent h-9 px-3 rounded-full",
+                    scrolled ? "text-foreground" : "text-white/90 hover:text-white"
                   )}>
                     Services
                   </NavigationMenuTrigger>
@@ -160,7 +146,7 @@ export default function Navbar() {
           {/* Mobile Menu Button */}
           <button
             className={cn(
-              "lg:hidden p-2 transition-colors rounded-md hover:bg-white/10",
+              "xl:hidden p-2 transition-colors rounded-md hover:bg-white/10",
               scrolled ? "text-foreground" : "text-white"
             )}
             onClick={() => setIsOpen(!isOpen)}
@@ -172,7 +158,7 @@ export default function Navbar() {
 
       {/* Mobile Nav */}
       {isOpen && (
-        <div className="lg:hidden border-t bg-white px-4 py-4 space-y-4 shadow-lg animate-in slide-in-from-top-5 absolute w-full top-full left-0 max-h-[80vh] overflow-y-auto">
+        <div className="xl:hidden border-t bg-white px-4 py-4 space-y-4 shadow-lg animate-in slide-in-from-top-5 absolute w-full top-full left-0 max-h-[80vh] overflow-y-auto">
            <Link href="/">
             <a className="block py-3 text-base font-medium text-foreground hover:text-primary border-b border-gray-100" onClick={() => setIsOpen(false)}>
               Home
@@ -180,12 +166,12 @@ export default function Navbar() {
           </Link>
           
           <div className="py-2 space-y-2">
-            <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider px-2">Destinations</span>
+            <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider px-2">Categories</span>
              <div className="grid grid-cols-2 gap-2 pl-2">
-                {["Bali", "Yogyakarta", "Bromo", "Labuan Bajo"].map(place => (
-                   <Link key={place} href={`/packages?dest=${place}`}>
-                    <a className="block py-2 text-sm text-foreground/80 hover:text-primary" onClick={() => setIsOpen(false)}>
-                      {place}
+                {categories.map(cat => (
+                   <Link key={cat.name} href={cat.path}>
+                    <a className="block py-2 text-sm text-foreground/80 hover:text-primary flex items-center gap-2" onClick={() => setIsOpen(false)}>
+                      <cat.icon className="h-4 w-4" /> {cat.name}
                     </a>
                   </Link>
                 ))}

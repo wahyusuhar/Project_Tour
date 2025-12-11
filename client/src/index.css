@@ -9,22 +9,22 @@
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
   
-  /* Bright & Professional Travel Theme */
-  /* Primary: Vibrant Ocean Blue - Trustworthy & Energetic */
-  --color-primary: hsl(195 85% 42%); 
+  /* Simplified Professional Theme */
+  /* Primary: Deep Teal - Sophisticated, Nature-inspired, Trustworthy */
+  --color-primary: hsl(180 100% 25%); 
   --color-primary-foreground: hsl(0 0% 100%);
   
-  /* Secondary: Sunny Marigold - Warmth & Excitement */
-  --color-secondary: hsl(35 95% 55%);
+  /* Secondary: Subtle Earth/Gold - Used sparingly for key actions */
+  --color-secondary: hsl(35 80% 50%);
   --color-secondary-foreground: hsl(0 0% 100%);
   
-  /* Accent: Tropical Teal */
-  --color-accent: hsl(170 80% 40%);
-  --color-accent-foreground: hsl(0 0% 100%);
+  /* Accent: Muted Slate - For secondary elements */
+  --color-accent: hsl(200 20% 96%);
+  --color-accent-foreground: hsl(200 50% 20%);
   
-  /* Backgrounds */
-  --color-background: hsl(210 20% 98%); /* Cool white */
-  --color-foreground: hsl(200 50% 15%); /* Dark blue-grey text */
+  /* Backgrounds - Clean and White */
+  --color-background: hsl(0 0% 100%);
+  --color-foreground: hsl(200 50% 15%); /* Dark slate text for readability */
   
   --color-card: hsl(0 0% 100%);
   --color-card-foreground: hsl(200 50% 15%);
@@ -32,7 +32,7 @@
   --color-popover: hsl(0 0% 100%);
   --color-popover-foreground: hsl(200 50% 15%);
   
-  --color-muted: hsl(210 20% 94%);
+  --color-muted: hsl(210 20% 96%);
   --color-muted-foreground: hsl(210 10% 50%);
   
   --color-destructive: hsl(0 84% 60%);
@@ -40,12 +40,12 @@
   
   --color-border: hsl(210 20% 90%);
   --color-input: hsl(210 20% 90%);
-  --color-ring: hsl(195 85% 42%);
+  --color-ring: hsl(180 100% 25%);
   
-  --color-chart-1: hsl(195 85% 42%);
-  --color-chart-2: hsl(35 95% 55%);
-  --color-chart-3: hsl(170 80% 40%);
-  --color-chart-4: hsl(260 60% 60%);
+  --color-chart-1: hsl(180 100% 25%);
+  --color-chart-2: hsl(35 80% 50%);
+  --color-chart-3: hsl(200 50% 15%);
+  --color-chart-4: hsl(210 20% 90%);
   --color-chart-5: hsl(0 84% 60%);
   
   --font-sans: 'Inter', sans-serif;
@@ -53,8 +53,8 @@
   
   --radius: 0.5rem;
   
-  --shadow-soft: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
-  --shadow-glow: 0 0 20px -5px hsl(195 85% 42% / 0.3);
+  --shadow-soft: 0 2px 10px rgba(0, 0, 0, 0.03);
+  --shadow-glow: 0 0 15px rgba(0, 128, 128, 0.2);
 }
 
 @layer base {
@@ -65,6 +65,6 @@
     @apply font-sans antialiased bg-background text-foreground;
   }
   h1, h2, h3, h4, h5, h6 {
-    @apply font-display font-bold tracking-tight;
+    @apply font-display font-bold tracking-tight text-foreground;
   }
 }
