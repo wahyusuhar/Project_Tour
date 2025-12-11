@@ -5,10 +5,11 @@ import templeImage from '@assets/generated_images/majestic_ancient_stone_temple_
 import officeImage from '@assets/generated_images/modern_travel_agency_office_interior.png';
 
 export const packages = [
+  // Existing
   {
     id: 1,
     name: "Bali Paradise Escape",
-    category: "Honeymoon",
+    category: "Pantai", // Beach
     location: "Bali, Indonesia",
     duration: "4 Days 3 Nights",
     description: "Experience the ultimate tropical getaway in the heart of Bali. Relax on pristine beaches, explore vibrant culture, and witness stunning sunsets.",
@@ -27,7 +28,7 @@ export const packages = [
   {
     id: 2,
     name: "Mystical Borobudur Sunrise",
-    category: "Culture",
+    category: "Candi", // Temple
     location: "Yogyakarta, Indonesia",
     duration: "2 Days 1 Night",
     description: "Witness the magical sunrise over the world's largest Buddhist temple. Explore the rich heritage of Java.",
@@ -44,7 +45,7 @@ export const packages = [
   {
     id: 3,
     name: "Bromo Midnight Adventure",
-    category: "Adventure",
+    category: "Gunung", // Mountain
     location: "East Java, Indonesia",
     duration: "1 Day",
     description: "An unforgettable journey to the active volcano Mount Bromo. Catch the sunrise from King Kong Hill.",
@@ -57,10 +58,11 @@ export const packages = [
     image: heroImage,
     featured: true
   },
+  // New Packages for Categories
   {
     id: 4,
     name: "Komodo Dragon Expedition",
-    category: "Adventure",
+    category: "Alam", // Nature
     location: "Labuan Bajo, Indonesia",
     duration: "3 Days 2 Nights",
     description: "Live on board and sail through the stunning islands of Komodo National Park. Meet the ancient dragons.",
@@ -72,7 +74,109 @@ export const packages = [
       { day: 3, activity: "Manta Point & Kanawa Island" }
     ],
     gallery: [baliImage, heroImage],
-    image: baliImage, // Reusing bali for now
+    image: baliImage,
+    featured: false
+  },
+  {
+    id: 5,
+    name: "Penglipuran Village Tour",
+    category: "Desa Wisata", // Village
+    location: "Bali, Indonesia",
+    duration: "1 Day",
+    description: "Visit the cleanest traditional village in the world. Experience authentic Balinese culture and architecture.",
+    price: 500000,
+    facilities: ["Private Transport", "Lunch", "Guide", "Entrance Tickets"],
+    itinerary: [
+      { day: 1, activity: "Pickup, Penglipuran Village, Kintamani Lunch, Coffee Plantation" }
+    ],
+    gallery: [baliImage, templeImage],
+    image: templeImage, // Reusing temple for cultural vibe
+    featured: false
+  },
+  {
+    id: 6,
+    name: "Rinjani Trekking Challenge",
+    category: "Gunung", // Mountain
+    location: "Lombok, Indonesia",
+    duration: "3 Days 2 Nights",
+    description: "Conquer the second highest volcano in Indonesia. Witness the breathtaking Segara Anak lake.",
+    price: 3200000,
+    facilities: ["Guide & Porter", "Camping Gear", "Meals", "Transport", "Tickets"],
+    itinerary: [
+      { day: 1, activity: "Sembalun Trek to Crater Rim" },
+      { day: 2, activity: "Summit Attack & Lake Descent" },
+      { day: 3, activity: "Torean Descent & Drop off" }
+    ],
+    gallery: [heroImage, jeepImage],
+    image: heroImage,
+    featured: false
+  },
+  {
+    id: 7,
+    name: "Belitung Island Hopping",
+    category: "Pantai", // Beach
+    location: "Belitung, Indonesia",
+    duration: "3 Days 2 Nights",
+    description: "Explore the granite rock beaches of Belitung. Visit the famous Laskar Pelangi filming locations.",
+    price: 2100000,
+    facilities: ["Hotel 3 Star", "Boat Rental", "Meals", "Transport", "Guide"],
+    itinerary: [
+      { day: 1, activity: "East Belitung & Laskar Pelangi School" },
+      { day: 2, activity: "Island Hopping (Lengkuas, Pasir, Batu Berlayar)" },
+      { day: 3, activity: "City Tour & Airport Transfer" }
+    ],
+    gallery: [baliImage, heroImage],
+    image: baliImage,
+    featured: false
+  },
+  {
+    id: 8,
+    name: "Prambanan Sunset Cycle",
+    category: "Candi", // Temple
+    location: "Yogyakarta, Indonesia",
+    duration: "Half Day",
+    description: "Cycling through the villages around Prambanan temple complex and enjoy the sunset view.",
+    price: 350000,
+    facilities: ["Bicycle Rental", "Guide", "Snack & Drink", "Safety Gear"],
+    itinerary: [
+      { day: 1, activity: "Plaosan Temple, Village Cycling, Prambanan Sunset Spot" }
+    ],
+    gallery: [templeImage, baliImage],
+    image: templeImage,
+    featured: false
+  },
+  {
+    id: 9,
+    name: "Ujung Kulon Wildlife Safari",
+    category: "Alam", // Nature
+    location: "Banten, Indonesia",
+    duration: "2 Days 1 Night",
+    description: "Explore the pristine rainforest of Ujung Kulon National Park. Spot wild bulls, peacocks, and maybe the Javan Rhino.",
+    price: 1500000,
+    facilities: ["Boat Charter", "Homestay/Lodge", "Ranger", "Meals", "Tickets"],
+    itinerary: [
+      { day: 1, activity: "Handeuleum Island & Canoeing Cigenter River" },
+      { day: 2, activity: "Peucang Island Trekking & Snorkeling" }
+    ],
+    gallery: [heroImage, baliImage],
+    image: heroImage,
+    featured: false
+  },
+   {
+    id: 10,
+    name: "Baduy Dalam Cultural Trek",
+    category: "Desa Wisata", // Village
+    location: "Banten, Indonesia",
+    duration: "2 Days 1 Night",
+    description: "A journey back in time. Visit the secluded Inner Baduy tribe who live without electricity and modern technology.",
+    price: 850000,
+    facilities: ["Transport from Jakarta", "Guide", "Homestay", "Meals", "Porter"],
+    itinerary: [
+      { day: 1, activity: "Trek to Cibeo Village (Inner Baduy)" },
+      { day: 2, activity: "Explore Village & Trek Back" }
+    ],
+    gallery: [templeImage, heroImage],
+    image: templeImage,
     featured: false
   }
 ];
@@ -102,7 +206,7 @@ export const destinations = [
   {
     id: 4,
     name: "Labuan Bajo",
-    image: "https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?q=80&w=800&auto=format&fit=crop", // Placeholder external for variety or reuse existing
+    image: "https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?q=80&w=800&auto=format&fit=crop", 
     packageCount: 4,
     description: "Gateway to Komodo"
   }
@@ -134,7 +238,7 @@ export const jeeps = [
     capacity: "14 Persons",
     price: 1200000,
     description: "Perfect for group tours. Spacious, comfortable with AC and reclining seats.",
-    image: officeImage // Placeholder
+    image: officeImage 
   }
 ];
 
